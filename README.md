@@ -49,7 +49,7 @@ flowchart LR
 
 **Claude Code**
 ```bash
-git clone https://github.com/<your-user>/storm-skills.git
+git clone https://github.com/rishavghosh605/storm-skills.git
 mkdir -p ~/.claude/skills
 cp -r storm-skills/storm-research storm-skills/storm-roles storm-skills/storm-learn ~/.claude/skills/
 ```
