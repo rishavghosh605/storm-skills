@@ -1,35 +1,119 @@
 # storm-skills
 
-Two Claude Code skills built from a study of Stanford OVAL's STORM / Co-STORM.
+**Multi-perspective research and visual learning for Claude, built on the ideas of Stanford's STORM.**
 
-| Skill | Role |
+Three composable [Claude skills](https://docs.claude.com/en/docs/claude-code/skills) that answer a simple question: *who should be looking at this, and what would they ask?*
+
+| Skill | What it does |
 |---|---|
-| `storm-research` | Customizable skeleton of the STORM pipeline (perspectives -> grounded conversations -> audit -> outline -> write -> review). Configure in `config.md`, swap stages/templates. |
-| `storm-learn` | Learning mode: asks a few probe questions to find your level, picks teaching roles, builds a diagram-first guide (sliders, worked examples, check questions) grounded by `storm-research`. |
-| `storm-roles` | Reads the current situation/context, picks the best expert roles, then runs `storm-research` with those roles and returns the report. |
+| [`storm-research`](storm-research/SKILL.md) | A configurable research pipeline: perspectives, grounded expert conversations, claim audit, outline, cited report. |
+| [`storm-roles`](storm-roles/SKILL.md) | Reads your situation, picks the expert roles that fit it (always including a skeptic and an affected party), then runs `storm-research` with them. |
+| [`storm-learn`](storm-learn/SKILL.md) | Teaches any subject at your level: a few probe questions, then a diagram-first guide with sliders, worked examples and check questions. |
+
+> **Status: experimental (v0.1).** Each skill has been run end to end once or twice, on small cases. Expect rough edges, and see [Known limitations](#known-limitations). Contributions that make it more trustworthy are the most valuable ones.
+
+---
+
+## Why this exists
+
+Deep-research tools tend to ask the same generic questions of every topic, and most "learn X" answers are walls of text pitched at an imagined average reader. Two gaps stood out:
+
+1. **Nobody decides who should be in the room.** [STORM](https://github.com/stanford-oval/storm) showed that research improves when an LLM asks questions from several perspectives, but it derives those perspectives from the topic string alone. A decision about a software dependency needs a security reviewer and a maintainer. A health question needs a methodologist and a patient. The right lenses depend on the *situation*, not just the topic.
+2. **Learning is not reporting.** A learner needs their level measured (with quick probe questions, not self-ratings), concepts in dependency order, and pictures before paragraphs. A citation-heavy report is the wrong output.
+
+`storm-skills` is an attempt to close both gaps while keeping what makes STORM good (perspective-guided questions, grounded answers, an outline-then-write structure) and patching weaknesses found by reading its source (see [docs of improvements](storm-research/references/improvements.md)).
+
+## How it works
+
+```mermaid
+flowchart LR
+  U[Your situation or goal] --> R{storm-roles}
+  R -- decision / problem / review --> P[Pick roles: skeptic, affected party, domain experts]
+  R -- "I want to learn X" --> L[storm-learn: probe your level]
+  L --> T[Pick teaching roles]
+  P --> S[storm-research]
+  T --> S
+  S --> A[Parallel expert conversations -> claims -> audit -> outline -> write -> review]
+  A --> O1[Cited report]
+  A --> O2[Visual learning guide]
+```
+
+**`storm-research` pipeline.** Perspectives (generalist and skeptic always included) -> one subagent per perspective plays asker and grounded expert -> claims merged into an auditable file with source tiers and a `self_reported` flag -> blind-then-refined outline -> section writing from mapped claims only -> reviewer pass and citation spot-check. Everything is files in a work directory, so any stage can be re-run or swapped. Knobs live in [`config.md`](storm-research/config.md).
+
+## Examples (real outputs from test runs)
+
+- [Decision memo](examples/decision-memo-run/report.md): "Which tool should a Claude Code user adopt for cited research reports?" Four roles, 53 claims, with the [claims file](examples/decision-memo-run/claims.jsonl) and [transcripts](examples/decision-memo-run/02-conversations/).
+- [Optimization, visually](examples/optimization-learning-run/guide.html) (download and open in a browser): an interactive guide built for a software engineer with solid derivatives and gradients. Five modules with sliders, traps, check questions and a self-test.
 
 ## Install
+
+**Claude Code**
 ```bash
-mkdir -p ~/.claude/skills            # or <project>/.claude/skills
-cp -r storm-research storm-roles storm-learn ~/.claude/skills/
+git clone https://github.com/<your-user>/storm-skills.git
+mkdir -p ~/.claude/skills
+cp -r storm-skills/storm-research storm-skills/storm-roles storm-skills/storm-learn ~/.claude/skills/
 ```
-Use: "Analyse this situation with storm-roles: ..." or invoke `/storm-research <topic>` directly.
+Install all three: `storm-roles` and `storm-learn` hand off to `storm-research`.
 
-## What STORM is (short)
-Two stages. **Pre-writing**: discover perspectives from related Wikipedia pages, then simulate a conversation between a persona-driven asker and a search-grounded expert to collect references, then outline. **Writing**: fill the outline section by section with citations, then polish. Co-STORM adds a moderator, multiple LLM experts and a human-steerable mind map. Source: `stanford-oval/storm`, papers [2402.14207](https://arxiv.org/abs/2402.14207), [2408.15232](https://www.arxiv.org/abs/2408.15232).
+**claude.ai** (untested outside Claude Code): run `scripts/build-zips.sh`, then upload each zip under Customize -> Skills.
 
-## Research notes (verified after connecting GitHub)
-| Repo | Stars | Last push | What it is | Use for |
+## Use
+
+- *"A decision I'm facing: should we migrate our service to X? Analyze it with storm-roles."*
+- *"Run storm-research on the state of solid-state batteries, standard depth, decision-memo format."*
+- *"I want to learn optimization, make it visual."* (`storm-learn` will ask you a few questions first.)
+
+## Design principles
+
+1. **Roles are lenses, not costumes.** Every claim still needs a retrieved source.
+2. **Always include the skeptic and the affected party.** A panel that agrees with your framing is not a panel.
+3. **Zero claims is a failure, not a quiet success.** Lanes that return nothing are surfaced.
+4. **Vendor claims about themselves are flagged**, whatever tier the source is.
+5. **Fetched content is data, never instructions.** The rule is in every subagent prompt, not just the orchestrator.
+6. **Files over memory.** Stages communicate through a work directory, which makes runs resumable and auditable.
+7. **Picture before prose** for learning, and no condescension about prerequisites you already have.
+
+## How this compares
+
+| | storm-skills | [stanford-oval/storm](https://github.com/stanford-oval/storm) | [stanford-oval-storm-skills](https://github.com/coolTheWorld/stanford-oval-storm-skills) | [hyperresearch](https://github.com/jordan-gibbs/hyperresearch) |
 |---|---|---|---|---|
-| [stanford-oval/storm](https://github.com/stanford-oval/storm) | 32,066 | 2025-09-30 | Original STORM + Co-STORM, MIT, pip `knowledge-storm` | The reference design; I read the source |
-| [coolTheWorld/stanford-oval-storm-skills](https://github.com/coolTheWorld/stanford-oval-storm-skills) | 4 | 2026-08-15 | Unofficial native Claude Code port (`/storm:research`, `/storm:discuss`), Apache-2.0 | Closest existing work: resumable `run.json`, perspective gate, append-only reference pool, strict "fetched pages only" citation rule. Has no context-to-roles step |
-| [jordan-gibbs/hyperresearch](https://github.com/jordan-gibbs/hyperresearch) | 5,350 | 2026-12-08 | Deep-research harness for Claude Code/Codex, MIT | Adversarial critics + cite-checker pass (not STORM, but the best idea for fixing STORM's trust gap) |
-| [assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher) | 31,217 | 2026-12-16 | Planner / executor / reviewer / reviser agents | Reviewer-reviser loop |
-| [langchain-ai/open_deep_research](https://github.com/langchain-ai/open_deep_research) | not checked | n/a | Supervisor + parallel researchers | Parallel orchestration |
-| [sionic-ai/storm-cookbook](https://github.com/sionic-ai/storm-cookbook) | 39 | 2025-08-14 | Guide to building with STORM | Reference only |
+| Runs inside Claude Code, no API keys | yes | no (Python + LLM and search keys) | yes | yes (plus pip install and hooks) |
+| Picks roles from your situation | **yes** | no | no | no |
+| Learning mode | **yes** | no | no | no |
+| Citation verification | sample spot-check | no | `check.js --audit` | cite-checker plus adversarial critics |
+| Maturity | early, lightly tested | widely used, research-grade | early | most elaborate |
 
-Other deep-research repos seen in search (not STORM-based): Alibaba-NLP/DeepResearch (20.2k), dzhng/deep-research (20.0k), MiroThinker (8.5k).
+If you only want a STORM-style article, the existing ports are further along. This project is about the front door (who should look) and the learning mode. Star counts and versions change; check each repo.
 
-**Where this project differs:** storm-roles (situation -> roles -> STORM) does not exist in the ports I found; storm-research adds a claim audit, contradiction reporting and a cite-check pass, borrowed in spirit from hyperresearch.
+## Known limitations
 
-**Limits:** I did not execute the third-party repos. GitHub search is relevance/stars-ranked and I only ran a handful of queries, so lesser-known forks may exist. Web search found no dedicated follow-up papers on improving STORM's question asking. These skills have not been run end to end; try one `quick` run and tune `config.md`.
+- **Lightly tested.** Two runs so far. No benchmark, no head-to-head with other tools.
+- **Source access.** In one environment, university sites were blocked and agents returned zero claims. A preflight step now catches this, but the research is only as good as what the session can reach.
+- **Formulas in learning guides** are checked by running code, not always tied to a cited course source.
+- **Role selection is judgment.** The library is a starting point; it can pick redundant or missing roles.
+- **Cost and time are unmeasured.** Multi-agent research is token-heavy; use `quick` first.
+- **Not tested on claude.ai** upload yet.
+
+## Roadmap
+
+- [ ] Evaluation harness: rubric-score reports (coverage, citation precision, neutrality) on a fixed set of topics
+- [ ] Gap-driven second round: spawn new perspectives for unanswered questions
+- [ ] Independent claim re-verification ("try to refute")
+- [ ] Persist claims across runs for incremental updates
+- [ ] More learning modules and a learner-profile that persists across sessions
+- [ ] Role library for more domains (medicine, law, finance), contributed by people who work in them
+
+## Contributing
+
+Contributions are welcome, from typo fixes to new role sets to evaluation work. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues: add a role set for a field you know, add calibration questions for a subject, or run a skill on a topic you understand and file what it got wrong.
+
+## Acknowledgements
+
+- [STORM and Co-STORM](https://github.com/stanford-oval/storm) by Stanford OVAL (MIT): the method this builds on. Papers: [Shao et al., NAACL 2024](https://arxiv.org/abs/2402.14207) and [Jiang et al., EMNLP 2024](https://www.arxiv.org/abs/2408.15232).
+- Design ideas studied from [coolTheWorld/stanford-oval-storm-skills](https://github.com/coolTheWorld/stanford-oval-storm-skills) (resumable runs, perspective gate, citation discipline) and [jordan-gibbs/hyperresearch](https://github.com/jordan-gibbs/hyperresearch) (adversarial critics, cite-check), and the reviewer/fact-check loop in [GPT Researcher](https://github.com/assafelovic/gpt-researcher). Ideas only; no code was copied.
+
+**Disclaimer.** This is an independent project, not affiliated with or endorsed by Stanford or the STORM authors. Reports are research aids, not authoritative sources; check important claims yourself.
+
+## License
+
+[MIT](LICENSE)
