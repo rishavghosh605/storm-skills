@@ -1,0 +1,12 @@
+# Situation
+- Type:
+- Core question (one sentence):
+- Domain(s):
+- Stakes / reversibility:
+- Stakeholders & affected parties:
+- Known facts:
+- Assumptions (flag each):
+- Unknowns:
+- Deliverable & audience:
+- Freshness required:
+- Context sources read (files, links, conversation):
