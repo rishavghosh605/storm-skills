@@ -9,12 +9,14 @@ Front door for `storm-research`. It answers: "Given THIS situation, who should b
 
 ## Step 1 - Read the situation (do not skip)
 Gather context before choosing anyone: the user's message; relevant files/repo/README if a working directory is in play; earlier conversation; any documents or links given. Write `situation.md` (from `templates/situation.md`) capturing:
-- **Type**: decision | diagnosis/problem | landscape/overview | risk review | plan/strategy | due diligence | learning
+- **Type**: decision | eligibility/fit check (does THIS person qualify for or fit these specific options?) | diagnosis/problem | landscape/overview | risk review | plan/strategy | due diligence | learning
 - **Domain(s)** and **stakes** (reversibility, money, safety, legal exposure)
 - **Stakeholders** and who is affected
 - **Known facts vs. assumptions vs. unknowns**
 - **Deliverable** the user needs and **freshness** needed
 If a critical fact is missing and cannot be inferred, ask at most 2 questions; otherwise proceed and state assumptions.
+- **Provided sources:** if the user gave links or files, list them; they go to `storm-research` as `provided_sources`.
+- **Person-specific asks** (eligibility/fit, applications, "is this right for me"): fill the profile checklist in `templates/situation.md` from what the user already said. Ask for the missing items that decide eligibility in ONE message, then proceed while waiting, stating each gap as an assumption. Facts that arrive later update the profile and the fit verdicts.
 
 ## Step 1b - Route to a sibling skill when one fits better
 Check the routing table in the repo's `LOOP.md` (skills added after this file was written are listed there). Today:
@@ -30,7 +32,7 @@ Use `references/role-library.md`. Method:
 5. For each role write: *mandate, what they care about, what they'd doubt, 3 seed questions*. Save `roster.md` (from `templates/roster.md`) and show the user the roster in one compact table with a one-line justification each. Do not wait for approval unless the user asked to approve; they can reply with changes.
 
 ## Step 3 - Run STORM with the roster
-Invoke the `storm-research` skill with `topic` = the situation's core question, `goal` = deliverable, `perspectives` = the roster (each role -> one perspective; seed questions become the asker's first questions). Pass depth based on stakes: high stakes or irreversible -> `deep`; otherwise `standard`.
+Invoke the `storm-research` skill with `topic` = the situation's core question, `goal` = deliverable, `perspectives` = the roster (each role -> one perspective; seed questions become the asker's first questions). Pass `provided_sources` and the profile when present. Pass depth based on stakes: high stakes or irreversible -> `deep`; a few provided sources -> `quick`; otherwise `standard`. For eligibility/fit checks use `report.format: action-brief`.
 
 ## Step 4 - Deliver
 Return the `storm-research` report plus a short "Who looked at this and why" header listing roles and any role that returned thin evidence. Offer: re-run with different roles, deepen one role, or switch report format.

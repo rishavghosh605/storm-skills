@@ -51,7 +51,14 @@ Newest first. One entry per use case.
 - Change made: <PR/commit>
 -->
 
-_No use cases run yet._
+### UC-1: Scholarship report for an LMU master's student (2026-12-18)
+- Ask: "give me a report on [two scholarship URLs], I am a master's student at LMU." Profile (nationality, programme, semester, referees, volunteering) arrived in two follow-up messages.
+- Skill(s) run / depth: storm-roles -> storm-research, lanes run inline instead of subagents.
+- Output: Claude Doc report; feedback in project file `storm-feedback/usecase-01-lmu-scholarships.md`.
+- Worked: preflight (curl was proxy-blocked, WebFetch worked); citation discipline and tiering; the skeptic found a 'no other funding' clause that collides with a second grant; disagreements section caught German vs English deadline mismatch and two different amount ranges.
+- Failed or worked around: no situation type for person-specific eligibility; per-perspective subagents would re-fetch the same pages; no step to follow given links into PDFs/sub-pages; no profile intake; wiki-shaped report; skill assumed `report.md` while the session wanted a doc; WebFetch summarises even when asked for verbatim text; file ceremony heavy for a 2-source task.
+- Decision: **refresh, no new skill.** Distinctness test: the trigger and output differ, but the steps are a mode of the existing pipeline (shared evidence pass instead of fan-out) and apply to any link-anchored ask, not only eligibility. One use case is not enough to split a skill.
+- Change made: storm-roles gets an eligibility/fit type, a profile checklist and a role set; storm-research gets provided-sources mode (one-level crawl, language diff, shared evidence, lenses), a docs-connector output rule and a quick path; conversation-agent gets a WebFetch tip; new `action-brief` report format.
 
 ## Audit before the first use case (2026-12-18)
 

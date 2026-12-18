@@ -19,6 +19,7 @@
 - **Strategy / plan:** Strategist, Operator who must execute it, Finance, Customer, Competitor, Skeptic.
 - **Health / science question:** Clinician or domain scientist, Methodologist/statistician, Patient/lay perspective, Regulator, Skeptic of the evidence quality.
 - **Policy / public issue:** Policy analyst, Economist, Legal scholar, Affected stakeholder groups (opposing sides), Journalist (verification), Historian.
+- **Eligibility / fit check (person-specific, given sources):** Eligibility analyst (reads the criteria literally), Affected applicant (the user's own situation), Skeptic (fine print, caps, exclusion and 'no other funding' clauses, conflicts between options), Deadline planner, Synthesizer. Usually `quick` with provided-sources mode.
 - **Due diligence:** Financial forensic, Legal, Technical, Customer-reference, Short-seller (skeptic).
 - **Learning a topic:** use `storm-learn` (Prerequisite Mapper, Scaffolder, Visual Designer, Worked-Example Author, Practitioner, Misconception Hunter, Fact-checker). Calibrate level first.
 
