@@ -42,7 +42,7 @@ Each agent writes `02-conversations/<perspective>.md` and its own `claims-<persp
 **Stage 6 - Review & polish (STORM: polish; strengthened).** A separate reviewer pass checks: (a) every sentence traceable to a claim, (b) unsupported inference, (c) tone/bias, (d) missing perspectives, (e) dedupe. Fix, then add executive summary, confidence notes and "open questions". Output `report.md` from `templates/report.md`.
 
 ## Output contract
-**Where:** if a docs connector is available in the session, write the report there (create the doc with all headings first, then fill one section per call), and keep `report.md` only as a local copy. Otherwise write `report.md`.
+**Where:** if a docs connector is available in the session, write the report there (create the doc with all headings first, then fill one section per call), and keep `report.md` only as a local copy. Otherwise write `report.md`. For person-specific or option-heavy reports, offer a one-screen glance view (dashboard artifact) alongside the full report.
 
 **What:** the report with: executive summary, body sections, "Where perspectives disagree", "Confidence & gaps", numbered sources. Also keep `claims.jsonl` and the conversation logs so any claim can be audited.
 
