@@ -14,6 +14,10 @@ Three composable [Claude skills](https://docs.claude.com/en/docs/claude-code/ski
 
 ---
 
+**How the skills grow:** each new skill or refresh comes from a real use case, run and reviewed in a loop. See [LOOP.md](LOOP.md) for the process, the refresh-vs-new test, the routing table and the use-case log.
+
+---
+
 ## Why this exists
 
 Deep-research tools tend to ask the same generic questions of every topic, and most "learn X" answers are walls of text pitched at an imagined average reader. Two gaps stood out:

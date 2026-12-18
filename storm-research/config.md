@@ -26,7 +26,7 @@ source_rules:
   prefer_domains: []
 
 report:
-  format: wiki             # wiki | brief | decision-memo | comparison
+  format: wiki             # wiki | brief | decision-memo | comparison | learning-guide (set by storm-learn; layout in storm-learn/templates/learning-guide.md)
   length: medium           # short | medium | long
   citation_style: "[S#]"
   neutral_tone: true

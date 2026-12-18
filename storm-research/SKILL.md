@@ -22,7 +22,7 @@ A skeleton of Stanford OVAL's STORM, rebuilt to run natively in Claude Code and 
 1. Asker (in persona) poses ONE question, never repeating earlier ones.
 2. Expert turns the question into `max_queries_per_turn` search queries, runs WebSearch, WebFetches the best `top_k` sources, and answers using ONLY retrieved material, citing each claim with a source id.
 3. Asker reads a *running ledger* (answered / open / contradicted), not just the last turns, and either asks the next question or stops. Stop when the last `stop_after_stale` turns added no new claims (adaptive stop, `config.md`), not on a magic phrase.
-Each agent writes `02-conversations/<perspective>.md` and appends claims to a shared-format `claims.jsonl` (`templates/claim.md`).
+Each agent writes `02-conversations/<perspective>.md` and its own `claims-<perspective>.jsonl` (line format in `templates/conversation-agent.md`). Parallel agents never write to a shared file; Stage 3 merges them.
 
 **Stage 3 - Source & claim audit (added).** Merge all `claims-*.jsonl` into `claims.jsonl` (check that every perspective produced a file; zero claims from a perspective means a failed lane, not a quiet one). Dedupe, tier sources (tier + `self_reported` flag; vendor performance claims never count as supported without an independent source) (primary > reputable secondary > blog/forum > unknown), and mark each claim `supported | single-source | contradicted`. Record contradictions explicitly in `03-audit.md`; they become report content, not noise.
 

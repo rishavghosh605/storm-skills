@@ -16,8 +16,10 @@ Gather context before choosing anyone: the user's message; relevant files/repo/R
 - **Deliverable** the user needs and **freshness** needed
 If a critical fact is missing and cannot be inferred, ask at most 2 questions; otherwise proceed and state assumptions.
 
-## Step 1b - Route learning requests
-If the type is **learning** (user wants to understand/study a subject or course, or asks for visual/at-my-level explanations), stop here and hand off to the `storm-learn` skill: it calibrates the learner's level with a few probe questions, picks teaching roles, grounds content via `storm-research`, and builds a visual-first guide. Do not produce a decision-style report for learning requests.
+## Step 1b - Route to a sibling skill when one fits better
+Check the routing table in the repo's `LOOP.md` (skills added after this file was written are listed there). Today:
+- **learning** (user wants to understand/study a subject or course, or asks for visual/at-my-level explanations): hand off to `storm-learn`. It calibrates the learner's level, picks teaching roles, grounds content via `storm-research`, and builds a visual-first guide. Do not produce a decision-style report for learning requests.
+- Everything else stays here.
 
 ## Step 2 - Select roles
 Use `references/role-library.md`. Method:

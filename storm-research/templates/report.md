@@ -27,4 +27,5 @@ S1. {{title}} - {{url}} - tier: {{tier}}
 brief: exec summary + 3 findings + risks.
 decision-memo: Recommendation, options table, risks, what would change my mind.
 comparison: criteria x options table + verdict per criterion.
+learning-guide: owned by storm-learn; use storm-learn/templates/learning-guide.md instead of this file.
 -->
