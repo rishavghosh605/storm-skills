@@ -1,6 +1,6 @@
 ---
 name: storm-research
-description: Customizable STORM-style research pipeline (Stanford's perspective-guided question asking + simulated expert conversations -> outline -> cited report). Use when the user wants a deep, multi-perspective, cited research report on a topic, or when another skill (e.g. storm-roles) hands over a roster of perspectives. Works natively with WebSearch/WebFetch and subagents; no API keys needed.
+description: Customizable STORM-style research pipeline (Stanford's perspective-guided question asking, simulated expert conversations, outline, cited report). Use when the user wants a deep, multi-perspective, cited research report on a topic, or when another skill (e.g. storm-roles) hands over a roster of perspectives. Works natively with WebSearch/WebFetch and subagents; no API keys needed.
 ---
 
 # storm-research
